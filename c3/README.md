@@ -2,13 +2,13 @@
 
 Автономная сборка дизайн-системы **Coral Club C3** для прямого подключения в HTML-страницу без сборщиков (Vite / Webpack).
 
-## Состав директории
+## Состав директории (CDN: `https://dxtmisha.github.io/c3/`)
 
-- [`c3.css`](./c3.css) — все стили дизайн-системы (дизайн-токены, светлая/тёмная темы, палитры, типографика, сетка и стили всех 94 компонентов).
-- [`c3.js`](./c3.js) — единый браузерный JS-бандл (Vue 3 с компилятором шаблонов, все 94 компонента `C3*`, зависимости `@dxtmisha/*` и все 179 SVG-иконок).
-- [`web-types.json`](./web-types.json) — полный машиночитаемый справочник всех компонентов (имена тегов, пропсы, допустимые значения enum, значения по умолчанию, слоты и события) для AI-ассистентов и IDE.
+- [`c3.css`](./c3.css) (`https://dxtmisha.github.io/c3/c3.css`) — все стили дизайн-системы (дизайн-токены, светлая/тёмная темы, палитры, типографика, сетка и стили всех 94 компонентов).
+- [`c3.js`](./c3.js) (`https://dxtmisha.github.io/c3/c3.js`) — единый браузерный JS-бандл (Vue 3 с компилятором шаблонов, все 94 компонента `C3*`, зависимости `@dxtmisha/*` и все 179 SVG-иконок).
+- [`web-types.json`](./web-types.json) (`https://dxtmisha.github.io/c3/web-types.json`) — полный машиночитаемый справочник всех компонентов (имена тегов, пропсы, допустимые значения enum, значения по умолчанию, слоты и события) для AI-ассистентов и IDE.
 
-> **Для AI-ассистента:** перед использованием любого компонента `C3*` обязательно сверьте точные имена пропсов, допустимые значения, слоты и события в файле [`./web-types.json`](./web-types.json), а правила по цветам, типографике, размерам, адаптивности и иконкам — в разделах ниже.
+> **Для AI-ассистента:** перед использованием любого компонента `C3*` обязательно сверьте точные имена пропсов, допустимые значения, слоты и события в файле [`web-types.json`](https://dxtmisha.github.io/c3/web-types.json) (локально: [`./web-types.json`](./web-types.json)), а правила по цветам, типографике, размерам, адаптивности и иконкам — в разделах ниже.
 
 ---
 
@@ -22,16 +22,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="./c3.css" />
+  <link rel="stylesheet" href="https://dxtmisha.github.io/c3/c3.css" />
 </head>
 <body>
   <!-- Контент страницы -->
-  <script src="./c3.js"></script>
+  <script src="https://dxtmisha.github.io/c3/c3.js"></script>
 </body>
 </html>
 ```
 
-> **Примечание:** в браузерной сборке SCSS-миксины (`@include ui.*`) недоступны в чистом CSS, поэтому используйте готовые CSS-переменные (`var(--c3-st-*)`, `var(--c3-ot-*)`, `var(--c3-palette-*)`) и утилитарные классы из `c3.css` (`.c3-font--*`, `.c3-palette--*`, `.c3-dark`).
+> **Примечание (чистый CSS):** в браузерной сборке SCSS-миксины (`@include ui.*`) недоступны, используйте CSS-переменные и классы из `c3.css` (`.c3-font--*`, `.c3-palette--*`, `.c3-dark`).
+> **Важно про цвета:** цветовые токены в `c3.css` хранят RGB-триплет (`57, 68, 76`), поэтому в чистом CSS оборачивайте их в `rgb(var(--c3-st-...))` или `rgba(var(--c3-st-...), var(--c3-st-...-opacity, 1))`. Отступы и скругления (`--c3-st-global-distance-space-*`, `--c3-st-selectable-borderRadius-size-*`) используются напрямую через `var(...)`.
 
 ---
 
@@ -42,8 +43,8 @@
 Все 94 компонента автоматически регистрируются как Custom Elements с тегами `<c3-*>` в light DOM (`shadowRoot: false`), поэтому глобальные стили, CSS-переменные, темы и порталы работают напрямую:
 
 ```html
-<link rel="stylesheet" href="./c3.css" />
-<script src="./c3.js"></script>
+<link rel="stylesheet" href="https://dxtmisha.github.io/c3/c3.css" />
+<script src="https://dxtmisha.github.io/c3/c3.js"></script>
 
 <c3-button label="Сохранить" primary icon="check-md"></c3-button>
 <c3-badge label="Новинка" palette="positive"></c3-badge>
@@ -55,21 +56,21 @@
 - Составные имена пропсов в HTML пишутся в `kebab-case` (`icon-trailing="chevron-right"`, `rounded-full`).
 - Сложные объекты/массивы (`list`, `options` и т.п.) задаются через JS-свойства DOM-элемента (`el.list = [...]`), а события компонента приходят как нативные `CustomEvent`.
 - Если нужно зарегистрировать Web Components синхронно до завершения `DOMContentLoaded`, вызовите `C3.registerElements()` (или `C3.registerElements(['c3-button', 'c3-badge'])`).
-- Чтобы отключить авто-регистрацию Web Components, добавьте атрибут `data-no-elements` на тег `<script src="./c3.js" data-no-elements></script>`.
+- Чтобы отключить авто-регистрацию Web Components, добавьте атрибут `data-no-elements` на тег `<script src="https://dxtmisha.github.io/c3/c3.js" data-no-elements></script>`.
 
 ### Вариант 2 — Vue-приложение через `C3.createApp` / `C3.mount`
 
 Рекомендуемый способ для интерактивных форм, `v-model`, сложной передачи объектов/массивов, слотов и обработки событий. Все 94 компонента уже зарегистрированы глобально:
 
 ```html
-<link rel="stylesheet" href="./c3.css" />
+<link rel="stylesheet" href="https://dxtmisha.github.io/c3/c3.css" />
 
 <div id="app">
   <c3-input v-model="name" label="Имя"></c3-input>
   <c3-button label="Отправить" primary :disabled="!name" @click="submit"></c3-button>
 </div>
 
-<script src="./c3.js"></script>
+<script src="https://dxtmisha.github.io/c3/c3.js"></script>
 <script>
   C3.createApp({
     data() {
@@ -104,7 +105,7 @@
 
 ## Справочник компонентов (`web-types.json`)
 
-Полный список компонентов, их пропсов, типов, допустимых значений, слотов и событий находится рядом в файле [`./web-types.json`](./web-types.json).
+Полный список компонентов, их пропсов, типов, допустимых значений, слотов и событий доступен по адресу [`https://dxtmisha.github.io/c3/web-types.json`](https://dxtmisha.github.io/c3/web-types.json) (локально: [`./web-types.json`](./web-types.json)).
 
 ---
 
